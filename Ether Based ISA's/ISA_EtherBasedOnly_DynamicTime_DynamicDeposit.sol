@@ -16,9 +16,11 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
 
     uint256 public MIN_DEPOSIT = 0;
     uint256 public MAX_DEPOSIT = 0;
+    uint256 public ELASTIC_DEPOSIT_TERM = 0;
 
     uint256 public MIN_TIME_LENGTH = 0;
     uint256 public MAX_TIME_LENGTH = 0;
+    uint256 public ELASTIC_TIME_TERM = 0;
 
     uint256 private _balance;
     address private _owner;
@@ -55,7 +57,7 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
     }
 
     function updateWithdrawalHash() public onlyOwner() returns (bool, address) {
-        
+
     }
 
     function cease() internal pure returns (bool) {
