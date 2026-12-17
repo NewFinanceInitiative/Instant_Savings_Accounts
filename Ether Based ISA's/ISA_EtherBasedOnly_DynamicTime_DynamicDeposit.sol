@@ -21,5 +21,13 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
     uint256 public MAX_TIME_LENGTH = 0;
 
     uint256 private _balance;
-    
+
+    constructor (uint256 _min_depo, uint256 _max_depo, uint256 _min_time, uint256 _max_time) payable {
+        MIN_DEPOSIT = _min_depo;
+        MAX_DEPOSIT = _max_depo;
+        MIN_TIME_LENGTH = _min_time;
+        MAX_TIME_LENGTH = _max_time;
+        _balance = msg.value;
+    }
+
 }
