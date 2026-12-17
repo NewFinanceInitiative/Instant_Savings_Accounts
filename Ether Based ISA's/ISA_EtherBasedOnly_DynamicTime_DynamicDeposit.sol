@@ -21,6 +21,7 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
     uint256 public MAX_TIME_LENGTH = 0;
 
     uint256 private _balance;
+    
     address private _owner;
 
     modifier onlyOwner() {
@@ -42,6 +43,15 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
 
     function withdrawEthers(uint256 _amount) public onlyOwner() returns (bool, uint256) {
         return (true, _balance);
+
+    }
+
+    function dynamicDepositTerms() public returns (bool, uint256) {
+
+    }
+
+    function dynamicLengthTerms() public returns (bool, uint256) {
+
     }
 
 }
