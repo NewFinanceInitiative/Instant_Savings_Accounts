@@ -35,6 +35,14 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
         _;
     }
 
+    modifier elasticDepositBoundaries() {
+        _;
+    }
+    
+    modifier elasticTimeBoundaries() {
+        _;
+    }
+
     constructor (uint256 _min_depo, uint256 _max_depo, uint256 _min_time, uint256 _max_time) payable {
         MIN_DEPOSIT = _min_depo;
         MAX_DEPOSIT = _max_depo;
@@ -43,11 +51,11 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
         _balance = msg.value;
     }
 
-    function EtherPayment() public returns (bool) {
+    function EtherPayment() public elasticDepositBoundaries() returns (bool) {
 
     }
 
-    function EtherWithdraw(uint256 _amount) public onlyOwner() returns (bool, uint256) {
+    function EtherWithdraw(uint256 _amount) public onlyOwner() elasticTimeBoundaries() returns (bool, uint256) {
         return (true, _balance);
 
     }
