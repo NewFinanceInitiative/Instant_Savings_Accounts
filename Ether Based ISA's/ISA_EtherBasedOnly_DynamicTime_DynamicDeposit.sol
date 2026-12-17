@@ -39,16 +39,16 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
         _balance = msg.value;
     }
 
-    function depositEthers() public returns (bool) {
+    function EtherPayment() public returns (bool) {
 
     }
 
-    function withdrawEthers(uint256 _amount) public onlyOwner() returns (bool, uint256) {
+    function EtherWithdraw(uint256 _amount) public onlyOwner() returns (bool, uint256) {
         return (true, _balance);
 
     }
 
-    function dynamicDepositTerms() public returns (bool, uint256) {
+    function DynamicDepositTerms() public returns (bool, uint256) {
 
     }
 
