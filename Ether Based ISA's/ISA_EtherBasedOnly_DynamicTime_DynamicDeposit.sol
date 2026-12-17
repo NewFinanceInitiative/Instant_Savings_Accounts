@@ -60,8 +60,10 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
 
     }
 
-    function updateWithdrawalHash() public onlyOwner() returns (bool, address) {
-
+    function updateWithdrawalHash(address _new_hash) public onlyOwner() returns (bool, address) {
+        require (_withdraws != _new_hash);
+        _withdraws = _new_hash;
+        return (true, _withdraws);
     }
 
     function cease() internal pure returns (bool) {
