@@ -21,8 +21,8 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
     uint256 public MAX_TIME_LENGTH = 0;
 
     uint256 private _balance;
-    
     address private _owner;
+    address private _withdraws;
 
     modifier onlyOwner() {
         require (_owner == msg.sender);
@@ -54,8 +54,12 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
 
     }
 
-    function cease() internal pure returns (bool) {
+    function updateWithdrawalHash() public onlyOwner() returns (bool, address) {
         
+    }
+
+    function cease() internal pure returns (bool) {
+
     }
 
 }
