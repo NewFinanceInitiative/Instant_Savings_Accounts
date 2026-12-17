@@ -21,6 +21,13 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
     uint256 public MAX_TIME_LENGTH = 0;
 
     uint256 private _balance;
+    
+    address private _owner;
+
+    modifier onlyOwner() {
+        require (_owner == msg.sender);
+        _;
+    }
 
     constructor (uint256 _min_depo, uint256 _max_depo, uint256 _min_time, uint256 _max_time) payable {
         MIN_DEPOSIT = _min_depo;
@@ -28,6 +35,14 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
         MIN_TIME_LENGTH = _min_time;
         MAX_TIME_LENGTH = _max_time;
         _balance = msg.value;
+    }
+
+    function depositEthers() public returns (bool) {
+
+    }
+
+    function withdrawEthers(uint256 _amount) public onlyOwner() returns (bool, uint256) {
+        return (true, _balance);
     }
 
 }
