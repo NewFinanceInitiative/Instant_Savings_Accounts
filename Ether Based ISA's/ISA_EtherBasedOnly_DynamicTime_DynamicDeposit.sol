@@ -52,7 +52,7 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
 
     }
 
-    function DynamicDepositTerms() public returns (bool, uint256) {
+    function dynamicDepositTerms() public returns (bool, uint256) {
 
     }
 
