@@ -54,4 +54,8 @@ contract ISA_EtherBasedOnly_DynamicTime_DynamicDeposit {
 
     }
 
+    function cease() internal pure returns (bool) {
+        
+    }
+
 }
