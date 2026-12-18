@@ -52,4 +52,21 @@ contract ISA_EtherBasedOnly_DynamicTime_SetDeposit {
         return (MIN_DEPOSIT, MAX_DEPOSIT, MIN_TIME_LENGTH, MAX_TIME_LENGTH, _balance, _owner);
     }
 
+    function etherPayment() public depositLimitReached payable returns (bool, uint256) {
+        _balance = _balance.add(msg.value);
+        return (true, _balance);
+    }
+
+    function etherWithdraw(uint256 _amount) public onlyOwner() elasticTimeBoundaries() returns (bool, uint256) {
+
+    }
+
+    function dynamicLengthTerms() internal returns (bool, uint256) {
+
+    }
+
+    function cease() internal returns (bool success) {
+        return (success);
+    }
+
 }
