@@ -50,7 +50,6 @@ contract ISA_EtherBasedOnly_DynamicTime_SetDeposit {
         _owner = msg.sender;
         _balance = _balance.add(msg.value);
         return (MIN_DEPOSIT, MAX_DEPOSIT, MIN_TIME_LENGTH, MAX_TIME_LENGTH, _balance, _owner);
-
     }
 
 }
